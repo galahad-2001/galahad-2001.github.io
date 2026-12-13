@@ -1,30 +1,246 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
-
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-color-primary: #246b63;
+  --ifm-color-primary-dark: #205f58;
+  --ifm-color-primary-darker: #1e5a53;
+  --ifm-color-primary-darkest: #194a44;
+  --ifm-color-primary-light: #2b7b71;
+  --ifm-color-primary-lighter: #2d8177;
+  --ifm-color-primary-lightest: #368f84;
+  --ifm-background-color: #f7f8f6;
+  --ifm-navbar-background-color: rgba(247, 248, 246, 0.94);
+  --ifm-footer-background-color: #132321;
+  --ifm-font-family-base:
+    "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --ifm-font-family-monospace:
+    "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --ifm-heading-font-weight: 750;
+  --ifm-code-font-size: 92%;
+  --ifm-navbar-height: 4.25rem;
+  --docusaurus-highlighted-code-line-bg: rgba(36, 107, 99, 0.1);
+
+  --site-ink: #182522;
+  --site-muted: #667772;
+  --site-muted-strong: #4b5d58;
+  --site-primary-strong: #1e5e57;
+  --site-accent: #dc6248;
+  --site-paper: #ffffff;
+  --site-surface: #edf3f0;
+  --site-border: #d9e1de;
+  --site-border-strong: #bfccc8;
+
+  --search-local-modal-background: #ffffff;
+  --search-local-highlight-color: var(--site-primary-strong);
+  --search-local-hit-active-color: #ffffff;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-color-primary: #83c8b4;
+  --ifm-color-primary-dark: #62baa1;
+  --ifm-color-primary-darker: #56b49a;
+  --ifm-color-primary-darkest: #3d9d82;
+  --ifm-color-primary-light: #9bd2c2;
+  --ifm-color-primary-lighter: #a8d7c9;
+  --ifm-color-primary-lightest: #c5e6dc;
+  --ifm-background-color: #111917;
+  --ifm-background-surface-color: #18221f;
+  --ifm-navbar-background-color: rgba(17, 25, 23, 0.94);
+  --ifm-footer-background-color: #0d1412;
+  --docusaurus-highlighted-code-line-bg: rgba(131, 200, 180, 0.14);
+
+  --site-ink: #eff5f2;
+  --site-muted: #91a49e;
+  --site-muted-strong: #b8c8c3;
+  --site-primary-strong: #8ed1bd;
+  --site-accent: #f08a70;
+  --site-paper: #17211e;
+  --site-surface: #1b2a26;
+  --site-border: #2c3b37;
+  --site-border-strong: #40514c;
+
+  --search-local-modal-background: #17211e;
+  --search-local-highlight-color: var(--site-primary-strong);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ifm-background-color);
+  color: var(--site-ink);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(220, 98, 72, 0.22);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--site-ink);
+  letter-spacing: 0;
+}
+
+a {
+  text-underline-offset: 0.16em;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--site-border);
+  box-shadow: none;
+  backdrop-filter: blur(14px);
+}
+
+.navbar__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.navbar__brand {
+  min-width: 0;
+}
+
+.navbar__title {
+  font-weight: 750;
+}
+
+.navbar__logo {
+  height: 2rem;
+  margin-right: 0.65rem;
+}
+
+.navbar__link {
+  font-weight: 650;
+}
+
+.navbar__link--active {
+  color: var(--site-primary-strong);
+}
+
+.navbar__search-input {
+  border-radius: 7px;
+}
+
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footer__title {
+  color: #f1f5f3;
+  font-size: 0.86rem;
+}
+
+.footer__link-item {
+  color: #b6c5c1;
+}
+
+.footer__link-item:hover {
+  color: #ffffff;
+}
+
+.footer__copyright {
+  color: #91a49e;
+}
+
+.markdown {
+  line-height: 1.85;
+}
+
+.markdown > h1:first-child,
+.markdown > header:first-child h1 {
+  font-size: 2.6rem;
+  line-height: 1.2;
+}
+
+.markdown p,
+.markdown li {
+  color: var(--site-muted-strong);
+}
+
+.markdown strong {
+  color: var(--site-ink);
+}
+
+.markdown blockquote {
+  border-left-color: var(--site-accent);
+  background: var(--site-surface);
+  color: var(--site-muted-strong);
+}
+
+.markdown code {
+  border: 1px solid var(--site-border);
+}
+
+.theme-doc-markdown .theme-doc-breadcrumbs,
+.theme-blog-post-page .theme-blog-post-header {
+  color: var(--site-muted);
+}
+
+.pagination-nav__link,
+.card,
+.alert {
+  border-radius: 8px;
+}
+
+.pagination-nav__link {
+  border-color: var(--site-border);
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--site-primary);
+}
+
+.menu__link {
+  border-radius: 6px;
+}
+
+.menu__link--active {
+  background: var(--site-surface);
+  color: var(--site-primary-strong);
+}
+
+.table-of-contents__link--active {
+  color: var(--site-primary-strong);
+  font-weight: 700;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media screen and (max-width: 576px) {
+  .navbar__title {
+    max-width: 12rem;
+  }
+
+  .markdown > h1:first-child,
+  .markdown > header:first-child h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

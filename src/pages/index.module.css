@@ -1,23 +1,310 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
+.hero {
+  border-bottom: 1px solid var(--site-border);
+  background: var(--site-surface);
+}
 
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
+  gap: 5rem;
+  align-items: center;
+  min-height: 570px;
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
+}
+
+.heroGrid > * {
+  min-width: 0;
+}
+
+.heroCopy {
+  min-width: 0;
+  max-width: 680px;
+}
+
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.3rem;
+  color: var(--site-muted);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.eyebrow span {
+  width: 1.6rem;
+  height: 2px;
+  background: var(--site-accent);
+}
+
+.heroTitle {
+  margin: 0 0 1.25rem;
+  color: var(--site-ink);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+.heroLead {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--site-muted-strong);
+  font-size: 1.12rem;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.primaryAction {
+  background: #182522;
+  color: #fff;
+}
+
+.primaryAction:hover {
+  background: #246b63;
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.secondaryAction {
+  border-color: var(--site-border-strong);
+  background: var(--site-paper);
+  color: var(--site-ink);
+}
+
+.secondaryAction:hover {
+  border-color: var(--site-primary);
+  color: var(--site-primary-strong);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.heroFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.8rem;
+  color: var(--site-muted);
+  font-size: 0.85rem;
+}
+
+.heroFacts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.logWindow {
+  min-width: 0;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: #132321;
+  box-shadow: 14px 16px 0 rgba(21, 61, 56, 0.1);
+  color: #dfe9e6;
+}
+
+.logHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.7rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #9db7b1;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.78rem;
+}
+
+.logHeader > span:nth-child(2) {
+  margin-right: auto;
+}
+
+.logDots {
+  display: inline-flex;
+  gap: 0.34rem;
+}
+
+.logDots i {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: #e46a4e;
+}
+
+.logDots i:nth-child(2) {
+  background: #d9b54d;
+}
+
+.logDots i:nth-child(3) {
+  background: #69a88d;
+}
+
+.logBody {
+  padding: 1.35rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.84rem;
+}
+
+.logCommand {
+  margin: 0 0 1.2rem;
+  color: #f5f8f7;
+  font-size: 0.9rem;
+}
+
+.logCommand span {
+  margin-right: 0.5rem;
+  color: #ef856a;
+}
+
+.logRows {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.logRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.55rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.logRow svg {
+  color: #7fc7a7;
+}
+
+.logRow strong {
+  color: #f5f8f7;
+  font-weight: 600;
+  text-align: right;
+}
+
+.logSearch {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+  padding: 0.72rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #aac1bb;
+}
+
+.logNext {
+  margin: 1.2rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  color: #b8cbc6;
+  line-height: 1.7;
+}
+
+.logNext span {
+  margin-right: 0.5rem;
+  color: #ef856a;
 }
 
 @media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    min-height: auto;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .heroTitle {
+    font-size: 3rem;
+  }
+
+  .logWindow {
+    width: 100%;
+    max-width: 38rem;
+    box-shadow: 8px 10px 0 rgba(21, 61, 56, 0.1);
   }
 }
 
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+@media screen and (max-width: 576px) {
+  .heroGrid {
+    gap: 2rem;
+    padding-top: 2.8rem;
+    padding-bottom: 2.8rem;
+  }
+
+  .heroTitle {
+    font-size: 2.35rem;
+  }
+
+  .eyebrow {
+    font-size: 0.67rem;
+    line-height: 1.65;
+  }
+
+  .heroLead {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    width: 100%;
+    text-align: center;
+  }
+
+  .heroFacts {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .logBody {
+    padding: 1rem;
+    font-size: 0.78rem;
+  }
+
+  .logRow {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .logRow strong {
+    grid-column: 2;
+    justify-self: start;
+    text-align: left;
+  }
 }

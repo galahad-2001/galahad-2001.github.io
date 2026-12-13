@@ -1,8 +1,8 @@
 {
-  "label": "Python",
-  "position": 5,
+  "label": "Python 工程",
+  "position": 4,
   "link": {
-    "type": "generated-index",
-    "description": "Python基础"
+    "type": "doc",
+    "id": "python/index"
   }
 }

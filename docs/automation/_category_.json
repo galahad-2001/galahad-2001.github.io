@@ -1,0 +1,8 @@
+{
+  "label": "自动化工具链",
+  "position": 5,
+  "link": {
+    "type": "doc",
+    "id": "automation/index"
+  }
+}

@@ -1,47 +1,36 @@
 ---
 sidebar_position: 1
+sidebar_label: 开始这里
+title: 知识库导读
+description: 顾惠栋的技术知识库入口，涵盖软件测试、Python 工程与自动化工具链。
 ---
 
-# Tutorial Intro
+# 知识库导读
 
-Let's discover **Docusaurus in less than 5 minutes**.
+这里用于沉淀可以长期复用的技术笔记。博客记录一次问题是怎么发生和解决的，知识库则整理以后还会反复用到的结论、方法和检查清单。
 
-## Getting Started
+## 当前主题
 
-Get started by **creating a new site**.
+- [ISTQB 教学大纲](/docs/istqb)：按 CTFL 4.0 七章结构整理测试基础与考点。
+- [软件测试](/docs/software-testing)：测试设计、质量意识、缺陷分析和自动化策略。
+- [Python 工程](/docs/python)：语言基础、项目结构、脚本设计和工程习惯。
+- [自动化工具链](/docs/automation)：Pytest、Allure、Jenkins 与持续集成。
+- [AI 协作测试](/docs/ai-testing)：多端测试、设备调度、根因分析与飞书 Agent。
+- [博客搭建与维护](/docs/site-building)：本站在 Docusaurus 和 GitHub Pages 上的实现方式。
 
-Or **try Docusaurus immediately** with **[docusaurus.new](https://docusaurus.new)**.
+## 写作原则
 
-### What you'll need
+:::tip 先解决问题，再整理方法
 
-- [Node.js](https://nodejs.org/en/download/) version 18.0 or above:
-  - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
+能写清楚“问题是什么、怎么定位、为什么这样解决”，比堆砌概念更有价值。
 
-## Generate a new site
+:::
 
-Generate a new Docusaurus site using the **classic template**.
+每篇笔记尽量包含以下信息：
 
-The classic template will automatically be added to your project after you run the command:
+1. 问题背景和适用场景。
+2. 实际步骤、命令或代码。
+3. 遇到的问题与判断依据。
+4. 最终的结论和可复用检查清单。
 
-```bash
-npm init docusaurus@latest my-website classic
-```
-
-You can type this command into Command Prompt, Powershell, Terminal, or any other integrated terminal of your code editor.
-
-The command also installs all necessary dependencies you need to run Docusaurus.
-
-## Start your site
-
-Run the development server:
-
-```bash
-cd my-website
-npm run start
-```
-
-The `cd` command changes the directory you're working with. In order to work with your newly created Docusaurus site, you'll need to navigate the terminal there.
-
-The `npm run start` command builds your website locally and serves it through a development server, ready for you to view at http://localhost:3000/.
-
-Open `docs/intro.md` (this page) and edit some lines: the site **reloads automatically** and displays your changes.
+知识库会随着实践继续调整。内容不必一次写完，但应该能持续修正。

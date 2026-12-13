@@ -1,26 +1,29 @@
 // @ts-check
-import { themes as prismThemes } from 'prism-react-renderer';
+import {themes as prismThemes} from 'prism-react-renderer';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: '顾惠栋的测试空间',
-  tagline: '知识库与博客',
-  favicon: 'img/favicon.ico',
+  title: '顾惠栋的技术笔记',
+  tagline: '软件测试 · ISTQB · AI 协作实践',
+  favicon: 'img/favicon.svg',
 
-  // Future flags
   future: {
     v4: true,
   },
 
-  url: 'https://galahad-2001.github.io/',
+  url: 'https://galahad-2001.github.io',
   baseUrl: '/',
 
-  // GitHub pages deployment config
   organizationName: 'galahad-2001',
   projectName: 'galahad-2001.github.io',
 
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+  onBrokenAnchors: 'throw',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'throw',
+    },
+  },
 
   i18n: {
     defaultLocale: 'zh-Hans',
@@ -34,11 +37,10 @@ const config = {
       ({
         docs: {
           sidebarPath: './sidebars.js',
-          // 更新为您的实际仓库地址
           editUrl:
             'https://github.com/galahad-2001/galahad-2001.github.io/tree/main/',
-          // 添加文档最后更新时间
           showLastUpdateTime: true,
+          showLastUpdateAuthor: true,
         },
         blog: {
           showReadingTime: true,
@@ -46,18 +48,14 @@ const config = {
             type: ['rss', 'atom'],
             xslt: true,
           },
-          // 更新为您的实际仓库地址
           editUrl:
             'https://github.com/galahad-2001/galahad-2001.github.io/tree/main/',
-          // 博客相关优化配置
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
+          onInlineTags: 'throw',
+          onInlineAuthors: 'throw',
           onUntruncatedBlogPosts: 'warn',
-          // 添加博客列表分页
           postsPerPage: 10,
-          // 添加博客存档功能
           blogSidebarCount: 'ALL',
-          blogSidebarTitle: '所有博文',
+          blogSidebarTitle: '全部文章',
         },
         theme: {
           customCss: './src/css/custom.css',
@@ -66,17 +64,46 @@ const config = {
     ],
   ],
 
+  themes: [
+    [
+      require.resolve('@easyops-cn/docusaurus-search-local'),
+      /** @type {import('@easyops-cn/docusaurus-search-local').PluginOptions} */
+      ({
+        hashed: 'filename',
+        language: ['en', 'zh'],
+        highlightSearchTermsOnTargetPage: true,
+        explicitSearchResultPath: true,
+        searchBarPosition: 'right',
+        searchBarShortcut: true,
+        searchBarShortcutHint: true,
+      }),
+    ],
+  ],
+
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      // 更新为您的实际社交卡片图片
-      image: 'img/social-card.jpg',
+      image: 'img/social-card.png',
+      metadata: [
+        {
+          name: 'keywords',
+          content:
+            '顾惠栋,软件测试,ISTQB,CTFL,AI测试,Pytest,Allure,Jenkins,自动化测试,技术博客',
+        },
+        {name: 'author', content: '顾惠栋'},
+      ],
+      colorMode: {
+        defaultMode: 'light',
+        disableSwitch: false,
+        respectPrefersColorScheme: true,
+      },
       navbar: {
-        title: '顾惠栋的测试空间',
+        title: '顾惠栋的技术笔记',
+        hideOnScroll: true,
         logo: {
-          alt: '顾惠栋的Logo',
+          alt: '顾惠栋的技术笔记',
           src: 'img/logo.svg',
-          // 添加Logo目标链接
+          srcDark: 'img/logo.svg',
           href: '/',
           target: '_self',
         },
@@ -87,8 +114,8 @@ const config = {
             position: 'left',
             label: '知识库',
           },
-          { to: '/blog', label: '博客', position: 'left' },
-          // 添加搜索功能
+          {to: '/blog', label: '博客', position: 'left'},
+          {to: '/about', label: '关于', position: 'left'},
           {
             type: 'search',
             position: 'right',
@@ -97,7 +124,6 @@ const config = {
             href: 'https://github.com/galahad-2001',
             label: 'GitHub',
             position: 'right',
-            // 添加图标
             className: 'header-github-link',
           },
         ],
@@ -106,42 +132,47 @@ const config = {
         style: 'dark',
         links: [
           {
-            title: '文档',
+            title: '内容',
             items: [
-              {
-                label: '知识库',
-                to: '/docs/intro',
-              },
+              {label: '知识库', to: '/docs/intro'},
+              {label: '全部文章', to: '/blog'},
+              {label: '文章归档', to: '/blog/archive'},
             ],
           },
           {
-            title: '社区',
+            title: '主题',
             items: [
-              {
-                label: 'GitHub',
-                href: 'https://github.com/galahad-2001',
-              },
+              {label: '软件测试', to: '/docs/software-testing'},
+              {label: 'ISTQB 大纲', to: '/docs/istqb'},
+              {label: '自动化工具链', to: '/docs/automation'},
+            ],
+          },
+          {
+            title: '关于',
+            items: [
+              {label: 'GitHub', href: 'https://github.com/galahad-2001'},
               {
                 label: '知乎',
                 href: 'https://www.zhihu.com/people/galahad47',
               },
-            ],
-          },
-          {
-            title: '更多',
-            items: [
+              {label: '关于我', to: '/about'},
               {
-                label: '博客',
-                to: '/blog',
+                label: 'RSS',
+                href: 'https://galahad-2001.github.io/blog/rss.xml',
               },
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Jayden Gu. 使用 Docusaurus 构建。`,
+        copyright: `Copyright © ${new Date().getFullYear()} 顾惠栋. Built with Docusaurus.`,
       },
       prism: {
         theme: prismThemes.github,
         darkTheme: prismThemes.dracula,
+        additionalLanguages: ['bash', 'powershell', 'yaml'],
+      },
+      tableOfContents: {
+        minHeadingLevel: 2,
+        maxHeadingLevel: 4,
       },
     }),
 };

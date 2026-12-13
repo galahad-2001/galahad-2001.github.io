@@ -1,24 +1,34 @@
+site-building:
+  label: 建站记录
+  permalink: /site-building
+  description: 个人技术博客的设计、搭建与维护记录。
+
 docusaurus:
   label: Docusaurus
   permalink: /docusaurus
-  description: Docusaurus tag description
+  description: Docusaurus 的配置、扩展和内容组织实践。
 
-githubpages:
+github-pages:
   label: GitHub Pages
-  permalink: /githubpages
-  description: GitHub Pages tag description
+  permalink: /github-pages
+  description: GitHub Pages 与 GitHub Actions 部署实践。
+
+python:
+  label: Python
+  permalink: /python
+  description: Python 语言、工程结构与自动化脚本。
 
 pytest:
   label: Pytest
   permalink: /pytest
-  description: Pytest Pages tag description
+  description: Pytest 测试框架与自动化项目实践。
 
 allure:
   label: Allure
   permalink: /allure
-  description: Allure tag description
+  description: Allure 测试报告与结果可视化。
 
 jenkins:
   label: Jenkins
   permalink: /jenkins
-  description: Jenkins Pages tag description
+  description: Jenkins 持续集成与自动化流水线。

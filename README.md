@@ -1,41 +1,33 @@
-# Website
+# 顾惠栋的技术笔记
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+基于 Docusaurus 3 与 GitHub Pages 的个人技术博客，记录软件测试、ISTQB 教学大纲、自动化工具链和 AI 协作测试实践。
 
-## Installation
-
-```bash
-yarn
-```
-
-## Local Development
+## 本地开发
 
 ```bash
-yarn start
+npm ci
+npm run start
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+默认地址为 `http://localhost:3000`。
 
-## Build
+## 构建与预览
 
 ```bash
-yarn build
+npm run build
+npm run serve
 ```
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+## 内容组织
 
-## Deployment
+- `blog/`：按时间发布的实践记录与问题复盘。
+- `docs/`：持续维护的知识库，覆盖 ISTQB、软件测试、Python、自动化、AI 协作测试和站点建设。
+- `src/pages/`：首页等独立页面。
+- `src/components/`：首页和主题使用的 React 组件。
+- `static/`：Logo、头像、社交卡片等静态资源。
 
-Using SSH:
+## 发布
 
-```bash
-USE_SSH=true yarn deploy
-```
+推送到 `main` 分支后，GitHub Actions 会自动执行 `npm ci`、构建并发布到 GitHub Pages。工作流也支持手动触发。
 
-Not using SSH:
-
-```bash
-GIT_USER=<Your GitHub username> yarn deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+站点地址：<https://galahad-2001.github.io/>
